@@ -28,3 +28,11 @@ def list_all():
     for i, t in enumerate(load()):
         mark = "x" if t["done"] else " "
         print(f"[{mark}] {i}: {t['text']}")
+
+
+def summary_stats():
+    todos = load()
+    total = len(todos)
+    done = sum(1 for t in todos if t["done"])
+    remaining = total - done
+    return f"전체 {total}개 중 완료 {done}개, 남은 작업 {remaining}개"
